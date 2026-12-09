@@ -105,7 +105,6 @@ h2 { max-width: 24ch; }
   text-decoration: none;
   transition: color var(--dur-short) var(--ease-out);
 }
-.nav a:hover { color: var(--color-accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 .nav__cta { min-height: 44px; padding-inline: var(--space-lg); font-size: var(--text-sm); }
 
 /* Hero */
@@ -352,6 +351,62 @@ h2 { max-width: 24ch; }
 .footer__links a { font-size: var(--text-sm); color: var(--color-ink-2); text-decoration-color: var(--color-rule-2); }
 .footer__links a:hover { color: var(--color-accent); }
 .footer__note { font-size: var(--text-sm); color: var(--color-muted); }
+
+/* Motion */
+@media (prefers-reduced-motion: no-preference) {
+  .masthead__meta { animation: fade-in 360ms var(--ease-out) both; }
+  .masthead__bar { animation: fade-in 420ms var(--ease-out) both; }
+  .hero h1 { animation: rise-in 600ms var(--ease-out) 40ms both; }
+  .hero .lead { animation: rise-in 600ms var(--ease-out) 100ms both; }
+  .hero__actions { animation: rise-in 600ms var(--ease-out) 160ms both; }
+  .hero__photo img { animation: photo-in 700ms var(--ease-out) both; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(14px); }
+}
+
+@keyframes photo-in {
+  from { opacity: 0; transform: scale(1.03); }
+}
+
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+}
+.js [data-reveal].is-in { opacity: 1; transform: none; }
+.no-reveal [data-reveal] { opacity: 1; transform: none; transition: none; }
+
+/* Nav underline, drawn from the left */
+.nav a { position: relative; }
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -5px;
+  height: var(--rule-hair);
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-short) var(--ease-out);
+}
+.nav a:hover::after { transform: scaleX(1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .masthead__meta,
+  .masthead__bar,
+  .hero h1,
+  .hero .lead,
+  .hero__actions,
+  .hero__photo img { animation: none; }
+  .js [data-reveal] { opacity: 1; transform: none; transition: none; }
+}
 
 @media (max-width: 60rem) {
   :root { --nav-h: 64px; --hero-photo-h: 380px; }
